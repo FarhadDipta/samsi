@@ -26,7 +26,7 @@ public class ResultUI : MonoBehaviour
 
         if (statsText != null)
         {
-            string badge = GameManager.LastRunIsNewHighScore ? "\n<color=#FACC15>★ REKOR SKOR BARU! ★</color>" : "";
+            string badge = GameManager.LastRunIsNewHighScore ? "\n<color=#FACC15>REKOR SKOR BARU!</color>" : "";
             statsText.text =
                 $"Score: {GameManager.LastRunScore:N0}\n" +
                 $"Wave: {GameManager.LastRunWave} / {GameManager.LastRunTotalWaves}\n" +
