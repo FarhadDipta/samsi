@@ -70,6 +70,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
         if (isDead) return;
 
         currentHealth -= amount;
+        AudioManager.Instance?.PlayEnemyHit();
 
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(HitFlashRoutine());

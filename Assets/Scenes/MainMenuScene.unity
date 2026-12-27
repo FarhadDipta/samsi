@@ -692,16 +692,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   bgmSource: {fileID: 0}
   sfxSource: {fileID: 0}
-  bgmGameplay: {fileID: 0}
-  sfxShoot: {fileID: 0}
-  sfxEnemyHit: {fileID: 0}
-  sfxEnemyDie: {fileID: 0}
-  sfxPlayerHit: {fileID: 0}
-  sfxDash: {fileID: 0}
-  sfxPickup: {fileID: 0}
-  sfxLevelUp: {fileID: 0}
-  sfxWin: {fileID: 0}
-  sfxLose: {fileID: 0}
+  bgmGameplay: {fileID: 8300000, guid: 1e1adbc0a60554947be78158992ee078, type: 3}
+  sfxShoot: {fileID: 8300000, guid: 3a70a24db36feb0408524abd202689c2, type: 3}
+  sfxEnemyHit: {fileID: 8300000, guid: b907ae0e7b80c2a43b3f795241d5ea0b, type: 3}
+  sfxEnemyDie: {fileID: 8300000, guid: 09793f491caa76a4a8a3c39650b33644, type: 3}
+  sfxPlayerHit: {fileID: 8300000, guid: de316960678fab448a35386f1af3772b, type: 3}
+  sfxDash: {fileID: 8300000, guid: fcdccf7532ad5314598ddd04e5aa910a, type: 3}
+  sfxPickup: {fileID: 8300000, guid: 9922f9b3b46458649bbb8e72923c7690, type: 3}
+  sfxLevelUp: {fileID: 8300000, guid: 27b8e788ad05c874fba39f44fb027501, type: 3}
+  sfxWin: {fileID: 8300000, guid: be9fa07d7c84dc643b8d3bde4f1e5a95, type: 3}
+  sfxLose: {fileID: 8300000, guid: f73302cf73b5334448bcebe34208cbd3, type: 3}
 --- !u!1 &1312090858
 GameObject:
   m_ObjectHideFlags: 0

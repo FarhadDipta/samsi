@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public enum GameState
 {
@@ -83,12 +84,6 @@ public class GameManager : MonoBehaviour
             elapsedTime += Time.deltaTime;
             OnTimerChanged?.Invoke(elapsedTime);
         }
-
-        if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
-        {
-            if (currentState == GameState.Playing || currentState == GameState.Paused)
-                TogglePause();
-        }
     }
 
     public void TogglePause()
@@ -103,6 +98,13 @@ public class GameManager : MonoBehaviour
         {
             ResumeGame();
         }
+    }
+
+    public void OnPause(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+        if (currentState == GameState.Playing || currentState == GameState.Paused)
+            TogglePause();
     }
 
     public void ResumeGame()

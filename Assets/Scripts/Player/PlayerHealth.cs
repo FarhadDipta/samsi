@@ -41,6 +41,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         currentHealth = Mathf.Max(0, currentHealth - amount);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        AudioManager.Instance?.PlayPlayerHit();
 
         if (currentHealth <= 0)
         {

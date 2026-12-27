@@ -1,7 +1,8 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
@@ -10,16 +11,14 @@ public class PlayerController : MonoBehaviour
     [Header("Dash")]
     [SerializeField] private float dashSpeed = 16f;
     [SerializeField] private float dashDuration = 0.16f;
-    [SerializeField] private float dashCooldown = 1.2f;
+    [SerializeField] private float dashCooldown = 0.9f;
+
+    public bool IsDashing => isDashing;
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
-    private Vector2 lastMoveDir = Vector2.right;
-
     private bool isDashing;
-    private bool canDash = true;
-
-    public bool IsDashing => isDashing;
+    private float nextDashTime;
 
     private void Awake()
     {
@@ -28,21 +27,21 @@ public class PlayerController : MonoBehaviour
         rb.freezeRotation = true;
     }
 
-    private void Update()
+    // Dipanggil oleh Player Input -> Events -> Player -> Move
+    public void OnMove(InputAction.CallbackContext context)
     {
-        if (Time.timeScale == 0f) return;
+        moveInput = context.ReadValue<Vector2>();
+        if (moveInput.sqrMagnitude > 1f)
+            moveInput.Normalize();
+    }
 
-        float x = Input.GetAxisRaw("Horizontal");
-        float y = Input.GetAxisRaw("Vertical");
-        moveInput = new Vector2(x, y).normalized;
+    // Dipanggil oleh Player Input -> Events -> Player -> Dash
+    public void OnDash(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+        if (Time.timeScale == 0f || isDashing || Time.time < nextDashTime) return;
 
-        if (moveInput.sqrMagnitude > 0.01f)
-            lastMoveDir = moveInput;
-
-        if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.LeftShift)) && canDash && !isDashing)
-        {
-            StartCoroutine(DashRoutine());
-        }
+        StartCoroutine(DashRoutine());
     }
 
     private void FixedUpdate()
@@ -53,19 +52,19 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator DashRoutine()
     {
-        canDash = false;
         isDashing = true;
+        nextDashTime = Time.time + dashCooldown;
 
-        Vector2 dashDir = moveInput.sqrMagnitude > 0.01f ? moveInput : lastMoveDir;
+        Vector2 dashDir = moveInput.sqrMagnitude > 0.01f
+            ? moveInput.normalized
+            : (Vector2)transform.right;
+
+        AudioManager.Instance?.PlayDash();
         rb.linearVelocity = dashDir * dashSpeed;
 
         yield return new WaitForSeconds(dashDuration);
 
         isDashing = false;
-        rb.linearVelocity = Vector2.zero;
-
-        yield return new WaitForSeconds(dashCooldown);
-        canDash = true;
     }
 
     public void AddMoveSpeed(float amount)

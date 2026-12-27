@@ -54,7 +54,7 @@ public class AudioManager : MonoBehaviour
         BGMVolume = PlayerPrefs.GetFloat(BGM_VOL_KEY, 0.5f);
         SFXVolume = PlayerPrefs.GetFloat(SFX_VOL_KEY, 0.8f);
         bgmSource.volume = BGMVolume;
-        sfxSource.volume = SFXVolume;
+        sfxSource.volume = 1f;
 
         PickupItem.OnExpCollected += HandleExpPickup;
         EnemyBase.OnScoreAwarded += HandleEnemyDie;
@@ -90,7 +90,7 @@ public class AudioManager : MonoBehaviour
     public void SetSFXVolume(float value)
     {
         SFXVolume = Mathf.Clamp01(value);
-        if (sfxSource != null) sfxSource.volume = SFXVolume;
+        if (sfxSource != null) sfxSource.volume = 1f;
         PlayerPrefs.SetFloat(SFX_VOL_KEY, SFXVolume);
         PlayerPrefs.Save();
     }
